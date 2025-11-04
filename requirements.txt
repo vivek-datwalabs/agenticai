@@ -1,0 +1,71 @@
+# Core Framework
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+
+# Async & Concurrency
+asyncio
+aiohttp
+httpx
+
+# Database
+sqlalchemy
+asyncpg
+alembic
+redis
+hiredis
+aiomysql
+
+# Vector DB
+pinecone-client
+
+# Jira & Atlassian
+atlassian-python-api
+jira
+
+# Authentication & Security
+python-jose[cryptography]
+passlib[bcrypt]
+python-multipart
+cryptography
+
+# Configuration
+pyyaml
+python-dotenv
+
+# Observability & Monitoring
+structlog
+prometheus-client
+opentelemetry-api
+opentelemetry-sdk
+watchdog
+python-json-logger
+
+# AI/LLM
+openai
+anthropic
+langchain
+langchain-anthropic
+langchain-openai
+langgraph
+langchain-core
+
+# Utils
+tenacity
+backoff
+dateparser
+python-dateutil
+
+# Testing
+pytest
+pytest-asyncio
+pytest-cov
+httpx
+faker
+
+# Development
+black
+flake8
+mypy
+pre-commit

@@ -1,0 +1,84 @@
+# Global System Settings
+system:
+  name: "Organizational AI"
+  version: "1.0.0"
+  environment: "production"
+  max_concurrent_tasks: 10
+  request_timeout: 300  # seconds
+  
+orchestrator:
+  max_retries: 3
+  retry_delay: 2  # seconds
+  enable_parallel_execution: true
+  max_parallel_agents: 5
+  
+planner:
+  max_steps: 10
+  confidence_threshold: 0.7
+  fallback_to_single_agent: true
+  
+memory:
+  enable_short_term: true
+  enable_long_term: true
+  max_context_length: 10
+  compression_enabled: true
+  
+llm:
+  temperature: 0.7
+  max_tokens: 4096
+  top_p: 0.9
+  frequency_penalty: 0.0
+  presence_penalty: 0.0
+  stream: false
+  
+agents:
+  jira:
+    enabled: true
+    timeout: 60
+    max_retries: 3
+    rate_limit: 100  # requests per minute
+    
+  confluence:
+    enabled: false
+    timeout: 60
+    max_retries: 3
+    
+  outlook:
+    enabled: false
+    timeout: 30
+    max_retries: 3
+    
+  pinecone:
+    enabled: true
+    timeout: 30
+    max_retries: 3
+    top_k: 5  # Number of results to retrieve
+    
+reporter:
+  validation_enabled: true
+  require_confirmation_for:
+    - "create"
+    - "update"
+    - "delete"
+  critical_fields:
+    - "summary"
+    - "description"
+    - "assignee"
+    
+templator:
+  template_cache_ttl: 3600  # 1 hour
+  enable_markdown: true
+  enable_html: false
+  
+monitoring:
+  enable_metrics: true
+  enable_tracing: true
+  health_check_interval: 60  # seconds
+  log_slow_requests: true
+  slow_request_threshold: 5  # seconds
+  
+security:
+  enable_rate_limiting: true
+  enable_request_validation: true
+  enable_response_sanitization: true
+  max_request_size: 10485760  # 10MB

@@ -1,0 +1,142 @@
+# Jira Agent Configuration
+agent_name: "jira_agent"
+version: "1.0.0"
+enabled: true
+
+# Agent Capabilities
+capabilities:
+  - "create_issue"
+  - "update_issue"
+  - "delete_issue"
+  - "get_issue"
+  - "search_issues"
+  - "add_comment"
+  - "manage_sprint"
+  - "transition_issue"
+  - "assign_issue"
+  - "add_attachment"
+  - "link_issues"
+
+# Sub-agents configuration
+sub_agents:
+  create:
+    enabled: true
+    requires_confirmation: true
+    default_priority: "Medium"
+    default_issue_type: "Task"
+    required_fields:
+      - "summary"
+      - "project"
+    optional_fields:
+      - "description"
+      - "assignee"
+      - "priority"
+      - "labels"
+      - "components"
+      - "due_date"
+      
+  update:
+    enabled: true
+    requires_confirmation: true
+    updatable_fields:
+      - "summary"
+      - "description"
+      - "assignee"
+      - "priority"
+      - "status"
+      - "labels"
+      - "components"
+      - "due_date"
+    track_changes: true
+    
+  delete:
+    enabled: true
+    requires_confirmation: true
+    soft_delete: false
+    
+  sprint:
+    enabled: true
+    requires_confirmation: false
+    capabilities:
+      - "get_sprint_info"
+      - "create_sprint"
+      - "start_sprint"
+      - "complete_sprint"
+      - "add_issues_to_sprint"
+      - "get_sprint_report"
+
+# Field mappings
+field_mappings:
+  priority:
+    high: "High"
+    medium: "Medium"
+    low: "Low"
+    highest: "Highest"
+    lowest: "Lowest"
+    
+  status:
+    todo: "To Do"
+    in_progress: "In Progress"
+    done: "Done"
+    blocked: "Blocked"
+    
+  issue_type:
+    task: "Task"
+    bug: "Bug"
+    story: "Story"
+    epic: "Epic"
+    subtask: "Sub-task"
+
+# Validation rules
+validation:
+  summary:
+    min_length: 5
+    max_length: 255
+    required: true
+    
+  description:
+    min_length: 0
+    max_length: 32767
+    required: false
+    
+  assignee:
+    validate_user_exists: true
+    required: false
+
+# Retry configuration
+retry:
+  max_attempts: 3
+  backoff_factor: 2
+  retry_on_status_codes:
+    - 429  # Rate limit
+    - 500  # Internal server error
+    - 502  # Bad gateway
+    - 503  # Service unavailable
+    - 504  # Gateway timeout
+
+# Timeout configuration
+timeout:
+  connect: 10  # seconds
+  read: 60     # seconds
+  total: 90    # seconds
+
+# Rate limiting
+rate_limit:
+  requests_per_minute: 100
+  burst_size: 20
+
+# Caching
+cache:
+  enabled: true
+  ttl: 300  # 5 minutes
+  cache_get_requests: true
+  cache_search_requests: true
+
+# Logging
+logging:
+  log_requests: true
+  log_responses: true
+  log_errors: true
+  mask_sensitive_fields:
+    - "api_token"
+    - "password"
